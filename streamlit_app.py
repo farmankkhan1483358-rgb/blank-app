@@ -1,9 +1,10 @@
 
 import streamlit as st
 from google import genai
+import.io
 from gtts import gTTS
 
-ST.TITLE("جیمینائی چیٹ بوٹ")
+st.TITLE("جیمینائی چیٹ بوٹ")
 
 # API کی سیٹنگ
 api_key = st.sidebar.text_input( "API Key ڈالیں", type="password")
@@ -38,7 +39,7 @@ if prompt := st.chat_input( "کچھ پوچھیں..."):
             contents=prompt,
         )
         response_text = response.text
-        st.markdown(response_text)
+        
 
         tts = gTTS(text=response_text, lang="ur")
         audio_io = io.BytesIO()
