@@ -1,6 +1,6 @@
 
 import streamlit as st
-from google.genai import Client 
+from google import genai 
 import io
 from gtts import gTTS
 
