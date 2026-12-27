@@ -1,2 +1,3 @@
 google-genai
 gtts
+from google.genai import Client
