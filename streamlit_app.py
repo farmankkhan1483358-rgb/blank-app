@@ -49,4 +49,4 @@ if prompt := st.chat_input( "کچھ پوچھیں..."):
         st.audio(audio_io, format="audio/mp3")
 
         st.session_state.messages.append(
-            {"role": "assistant", "content": response_text}
+            {"role": "assistant", "content": response_text})
