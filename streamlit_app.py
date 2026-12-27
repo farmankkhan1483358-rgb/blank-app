@@ -2,10 +2,8 @@
 import streamlit as st
 from google import genai
 import io
-from gtts import gTTS
-
-
-st.title("جیمینائی چیٹ بوٹ")
+from gtts import gTT
+st.title("Farman Ai 4.O")
 
 # API کی سیٹنگ
 api_key = st.sidebar.text_input( "API Key ڈالیں", type="password")
