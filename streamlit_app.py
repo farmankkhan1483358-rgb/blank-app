@@ -5,10 +5,10 @@ import io
 from gtts import gTTS
 st.title("Farman Ai 4.O")
 
-# API کی سیٹنگ
-api_key = st.sidebar.text_input( "API Key ڈالیں", type="password")
 
 
+# Secure API Settings
+api_key = st.secrets["GEMINI_API_KEY"]
 # Secure API Settings
 api_key = st.secrets["GEMINI_API_KEY"]
 client = genai.Client(api_key=api_key)
