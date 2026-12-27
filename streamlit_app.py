@@ -34,7 +34,7 @@ if prompt := st.chat_input( "کچھ پوچھیں..."):
 
     with st.chat_message("assistant"):
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.1-flash-lite",
             contents=prompt,
         )
         response_text = response.text
