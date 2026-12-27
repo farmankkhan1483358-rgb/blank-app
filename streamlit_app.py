@@ -7,9 +7,7 @@ st.title("Farman Ai 4.O")
 
 
 
-# Secure API Settings
-api_key = st.secrets["GEMINI_API_KEY"]
-# Secure API Settings
+
 api_key = st.secrets["GEMINI_API_KEY"]
 client = genai.Client(api_key=api_key)
 
