@@ -2,7 +2,7 @@
 import streamlit as st
 from google import genai
 import io
-from gtts import gTT
+from gtts import gTTS
 st.title("Farman Ai 4.O")
 
 # API کی سیٹنگ
