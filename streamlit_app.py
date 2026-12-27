@@ -1,7 +1,7 @@
 
 import streamlit as st
 from google import genai
-import.io
+import io
 from gtts import gTTS
 
 st.TITLE("جیمینائی چیٹ بوٹ")
