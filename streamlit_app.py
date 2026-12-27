@@ -25,27 +25,28 @@ if prompt := st.chat_input( "کچھ پوچھیں..."):
     with st.chat_message("user"):
         st.markdown(prompt)
 
+    
     with st.chat_message("assistant"):
-        with st.chat_message("assistant"):
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt
-        )
-        response_text = response.text
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt
+            )
 
-        st.markdown(response_text)
+            response_text = response.text
+            st.markdown(response_text)
 
-    except Exception as e:
-        st.error(f"Gemini API Error: {e}")
-        
+            tts = gTTS(text=response_text, lang="ur")
+            audio_io = io.BytesIO()
+            tts.write_to_fp(audio_io)
+            audio_io.seek(0)
 
-        tts = gTTS(text=response_text, lang="ur")
-        audio_io = io.BytesIO()
-        tts.write_to_fp(audio_io)
-        audio_io.seek(0)
+            st.audio(audio_io, format="audio/mp3")
 
-        st.audio(audio_io, format="audio/mp3")
+            st.session_state.messages.append(
+                {"role": "assistant", "content": response_text}
+            )
 
-        st.session_state.messages.append(
-            {"role": "assistant", "content": response_text})
+        except Exception as e:
+            st.error(f"Gemini API Error: {e}")
+
