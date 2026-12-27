@@ -8,16 +8,11 @@ st.title("Farman Ai 4.O")
 # API کی سیٹنگ
 api_key = st.sidebar.text_input( "API Key ڈالیں", type="password")
 
-if api_key:
-    client = genai.Client(api_key=api_key)
-else:
-    try:
-        client = genai.Client()
-    except Exception:
-        st.error(
-            "براہ کرم سائیڈ بار میں درست API Key درج کریں۔"
-        )
-        st.stop()
+
+# Secure API Settings
+api_key = st.secrets["GEMINI_API_KEY"]
+client = genai.Client(api_key=api_key)
+
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
