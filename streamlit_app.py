@@ -5,7 +5,7 @@ import io
 from gtts import gTTS
 
 
-st.TITLE("جیمینائی چیٹ بوٹ")
+st.title("جیمینائی چیٹ بوٹ")
 
 # API کی سیٹنگ
 api_key = st.sidebar.text_input( "API Key ڈالیں", type="password")
