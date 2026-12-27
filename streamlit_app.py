@@ -26,11 +26,18 @@ if prompt := st.chat_input( "کچھ پوچھیں..."):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
+        with st.chat_message("assistant"):
+    try:
         response = client.models.generate_content(
             model="gemini-3.1-flash-lite",
-            contents=prompt,
+            contents=prompt
         )
         response_text = response.text
+
+        st.markdown(response_text)
+
+    except Exception as e:
+        st.error(f"Gemini API Error: {e}")
         
 
         tts = gTTS(text=response_text, lang="ur")
