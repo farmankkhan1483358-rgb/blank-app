@@ -1,53 +1,130 @@
-
 import streamlit as st
-from google import genai
+import requests
 import io
 from gtts import gTTS
-st.title("Farman Ai 4.O")
 
+st.set_page_config(
+    page_title="Farman AI 4.0",
+    page_icon="🤖"
+)
 
+st.title("Farman AI 4.0")
 
+# Get API Key from Streamlit Secrets
+if "GEMINI_API_KEY" not in st.secrets:
+    st.error("GEMINI_API_KEY is missing in Streamlit Secrets.")
+    st.stop()
 
-api_key = st.secrets["GEMINI_API_KEY"]
-client = genai.Client(api_key=api_key)
+api_key = st.secrets["GEMINI_API_KEY"].strip()
 
-
-
+# Chat history
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+# Show previous messages
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-if prompt := st.chat_input( "کچھ پوچھیں..."):
+# Chat input
+prompt = st.chat_input("کچھ پوچھیں...")
 
-    st.session_state.messages.append({"role": "user", "content": prompt})
+if prompt:
+
+    st.session_state.messages.append({
+        "role": "user",
+        "content": prompt
+    })
+
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    
     with st.chat_message("assistant"):
-        try:
-            response = client.models.generate_content(
-                model="gemini-3.1-flash-lite",
-                contents=prompt
-            )
 
-            response_text = response.text
-            st.markdown(response_text)
+        with st.spinner("Farman AI سوچ رہا ہے..."):
 
-            tts = gTTS(text=response_text, lang="ur")
-            audio_io = io.BytesIO()
-            tts.write_to_fp(audio_io)
-            audio_io.seek(0)
+            try:
+                # Prepare conversation history
+                contents = []
 
-            st.audio(audio_io, format="audio/mp3")
+                for msg in st.session_state.messages:
+                    contents.append({
+                        "role": (
+                            "user" if msg["role"] == "user"
+                            else "model"
+                        ),
+                        "parts": [
+                            {"text": msg["content"]}
+                        ]
+                    })
 
-            st.session_state.messages.append(
-                {"role": "assistant", "content": response_text}
-            )
+                # Gemini REST API
+                url = (
+                    "https://generativelanguage.googleapis.com/"
+                    "v1beta/models/gemini-3.8-flash:generateContent"
+                )
 
-        except Exception as e:
-            st.error(f"Gemini API Error: {e}")
+                headers = {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key
+                }
 
+                payload = {
+                    "contents": contents
+                }
+
+                response = requests.post(
+                    url,
+                    headers=headers,
+                    json=payload,
+                    timeout=60
+                )
+
+                if response.status_code != 200:
+                    st.error(
+                        f"Gemini API Error {response.status_code}: "
+                        f"{response.text[:1500]}"
+                    )
+
+                else:
+                    data = response.json()
+
+                    response_text = "".join(
+                        part.get("text", "")
+                        for part in data["candidates"][0]
+                        ["content"]["parts"]
+                    )
+
+                    st.markdown(response_text)
+
+                    st.session_state.messages.append({
+                        "role": "assistant",
+                        "content": response_text
+                    })
+
+                    # Urdu voice output
+                    try:
+                        tts = gTTS(
+                            text=response_text,
+                            lang="ur"
+                        )
+
+                        audio_io = io.BytesIO()
+                        tts.write_to_fp(audio_io)
+                        audio_io.seek(0)
+
+                        st.audio(
+                            audio_io.getvalue(),
+                            format="audio/mp3"
+                        )
+
+                    except Exception as voice_error:
+                        st.warning(
+                            f"Voice error: {voice_error}"
+                        )
+
+            except requests.exceptions.RequestException as e:
+                st.error(f"Connection Error: {e}")
+
+            except Exception as e:
+                st.error(f"Application Error: {e}")
