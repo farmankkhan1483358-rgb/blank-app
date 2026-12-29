@@ -7,9 +7,9 @@ st.title("Farman Ai 4.O")
 
 
 
-
 api_key = st.secrets["GEMINI_API_KEY"]
 client = genai.Client(api_key=api_key)
+
 
 
 if "messages" not in st.session_state:
