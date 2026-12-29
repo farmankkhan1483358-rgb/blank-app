@@ -61,7 +61,7 @@ if prompt:
                 # Gemini REST API
                 url = (
                     "https://generativelanguage.googleapis.com/"
-                    "v1beta/models/gemini-3.8-flash:generateContent"
+                    "v1beta/models/gemini-3.5-flash:generateContent"
                 )
 
                 headers = {
